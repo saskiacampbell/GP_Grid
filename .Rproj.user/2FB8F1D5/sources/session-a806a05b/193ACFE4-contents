@@ -8,22 +8,46 @@ date: "2026-11-09"
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## R Markdown
+## Questions
 
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+invasives impact on grazing
 
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+-   what is the relationship between #days grazed in a paddock and density of invasive woodies?
+
+    -   (Do we spent less time grazing in areas where there are more woodies?)
+
+history of approaches to invasive management and current strategies
+
+-   show progression of invasives monitoring/land management units
+
+-   creation of monitoring protocol and division of land
+
+Topography and ecological restrictions on management
+
+-   Does difficult topography (wetness, hills, rocks) affect appropriate invasive management responses (time and efficiency-wise)?
+
+-   Do ecological restrictions (birds, pollinator habitat) affect appropriate invasive management responses (time and efficiency-wise)?
+
+Downed trees
+
+-   what is the relationship between #of impacts and presence/absence of downed woody material?
+
+-   What is the overall difference in invasive density between grid sections with downed trees and those without?
 
 ```{r cars}
 summary(cars)
 ```
 
-## Including Plots
+## Graphs & Maps
 
-You can also embed plots, for example:
+impact versus total score
 
-```{r pressure, echo=FALSE}
-plot(pressure)
-```
+![](images/clipboard-521257839.png)
 
-Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+higher level maps showing differences between beginning and end of season to show overall increase or decrease in density
+
+change in score versus \# of impacts
+
+management responses to monitoring
+
+management response with considering ecological restrictions and topography

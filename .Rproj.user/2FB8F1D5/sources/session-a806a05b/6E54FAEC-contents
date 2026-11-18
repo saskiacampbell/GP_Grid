@@ -106,6 +106,52 @@ GP_invasives_2026 <- GP_invasives_2026 %>%
   left_join(total_hours, by = "grid_id") %>%
   left_join(impact_count, by = "grid_id")
 
+GP_invasives_2026<-GP_invasives_2026%>%
+  mutate(total_impacts = total_mech_impacts + graze)
+
+#calculating difference in scores from beginning to end of season
+#(21 didn't get a score in september so its april-july)
+GP_invasives_2026 <- GP_invasives_2026 %>%
+  mutate(score_dif = if_else(
+    is.na(september_score),
+    april_score - july_score,
+    april_score - september_score
+  ))
+
+score_dif <- GP_invasives_2026 %>%
+  select(field, grid_id, score_dif, total_impacts)
+
+ggplot(GP_invasives_2026, 
+       aes(x = factor(grid_id), y = score_dif,
+           fill = score_dif > 0)) +
+  geom_col() +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  scale_fill_manual(
+    values = c("TRUE" = "darkseagreen4", 
+               "FALSE" = "indianred3"),
+    labels = c("FALSE" = "Increase or no change",
+               "TRUE" = "Decrease"),
+    name = "Change"
+  ) +
+  labs(
+    title = "Change in invasive score from April to Sept",
+    x = "Grid Section",
+    y = "April Score - September Score"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 0.5))
+
+#graph for score_diff and number of impacts
+ggplot(score_dif,
+       aes(x = total_impacts, y = score_dif)) +
+  geom_point() +
+  labs(
+    x = "Total Number of Impacts",
+    y = "Score Difference",
+    title = "Relationship Between Impacts and Invasive Density Change"
+  )
+
+
 
 
 
